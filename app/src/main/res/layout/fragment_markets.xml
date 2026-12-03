@@ -130,13 +130,25 @@
         android:paddingStart="16dp"
         android:paddingEnd="48dp">
 
+        <!-- Satırda hacim coin adının altında: bu başlık hacme göre sıralar -->
         <TextView
             android:id="@+id/col_coin"
             style="@style/Coinvane.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackground"
+            android:drawablePadding="2dp"
+            android:gravity="center_vertical|start"
+            android:minWidth="48dp"
+            android:paddingEnd="6dp"
+            android:text="@string/col_coin"
+            app:drawableEndCompat="@drawable/ic_sort"
+            app:drawableTint="@color/text_secondary" />
+
+        <Space
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/col_coin" />
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <TextView
             android:id="@+id/col_price"

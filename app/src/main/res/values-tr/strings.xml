@@ -51,9 +51,7 @@
     <string name="profit_value">K/Z %1$s (%2$s)</string>
     <string name="holding_title">Pozisyonun</string>
     <string name="holding_add">Portföye Ekle</string>
-    <string name="holding_edit">Pozisyonu Düzenle</string>
     <string name="holding_amount">Adet</string>
-    <string name="holding_avg_price">Ortalama alış fiyatı (isteğe bağlı)</string>
     <string name="holding_avg_price_helper">Kâr/zarar hesabında kullanılır</string>
     <string name="holding_amount_value">%1$s %2$s</string>
     <string name="save">Kaydet</string>
@@ -85,7 +83,6 @@
     <!-- v8: navigasyon -->
     <string name="nav_home">Ana Sayfa</string>
     <string name="nav_markets">Piyasalar</string>
-    <string name="nav_explore">Keşfet</string>
     <string name="nav_profile">Profil</string>
     <!-- v8: dönemler (kısa) -->
     <string name="period_5m">5dk</string>
@@ -95,7 +92,6 @@
     <string name="period_24h">24s</string>
     <string name="period_7d">7g</string>
     <string name="period_30d">30g</string>
-    <string name="period_last">Son %1$s</string>
     <string name="change_period">%1$s değişim</string>
     <string name="performance">Performans</string>
     <string name="chart_interval_note">Mum aralığı (yüzde değişim dönemi değildir)</string>
@@ -112,7 +108,6 @@
     <string name="movement_flat">Değişmeyen</string>
     <string name="volume_basis">24s hacme göre</string>
     <string name="see_all_in_markets">Tümünü Piyasalarda gör</string>
-    <string name="see_all">Tümünü gör</string>
     <string name="loading">Yükleniyor…</string>
     <string name="loading_period">%1$s değişimleri yükleniyor…</string>
     <string name="status_offline">Bağlantı yok</string>
@@ -123,7 +118,7 @@
     <string name="empty_losers">Bu dönemde düşen coin yok</string>
     <string name="empty_filtered">Filtrelere uyan coin yok</string>
     <string name="browse_markets">Piyasalara göz at</string>
-    <string name="col_coin">Coin</string>
+    <string name="col_coin">Coin / Hacim</string>
     <string name="col_price">Fiyat</string>
     <string name="col_change">Değişim (%1$s)</string>
     <string name="sort_by">Sırala: %1$s</string>
@@ -142,12 +137,6 @@
     <string name="done">Tamam</string>
     <string name="active_min_volume">Min. 24s hacim: %1$s</string>
     <!-- v8: Keşfet -->
-    <string name="explore_featured">Öne Çıkan Listeler</string>
-    <string name="featured_fast_gainers">Kısa Sürede Yükselenler</string>
-    <string name="featured_top_losers">En Çok Düşenler</string>
-    <string name="featured_volume_leaders">Hacim Liderleri</string>
-    <string name="explore_movers">Hareketli Coinler</string>
-    <string name="explore_movers_caption">Son 1 saatte en çok yükselenler</string>
     <string name="explore_volume_surge">Hacmi Hareketlenenler</string>
     <string name="explore_volume_surge_caption">Son 1 saatlik hacmin 24s saatlik ortalamasına oranı</string>
     <string name="volume_ratio">1s hacim %1$s× ort.</string>
@@ -183,4 +172,20 @@
     <string name="version">Sürüm</string>
     <string name="licenses">Açık kaynak lisansları</string>
     <string name="rate_app">Coinvane’i değerlendir</string>
+
+    <!-- 8.1 -->
+    <string name="tab_all_coins">Tümü</string>
+    <string name="sort_volume_desc">Hacim: yüksekten düşüğe</string>
+    <string name="sort_volume_asc">Hacim: düşükten yükseğe</string>
+    <string name="holding_buy_price">Alış fiyatı (isteğe bağlı)</string>
+    <string name="holding_buy_date">Alış tarihi</string>
+    <string name="holding_add_buy">Alım Ekle</string>
+    <string name="holding_avg_cost">Ort. maliyet %1$s</string>
+    <string name="holding_first_buy">İlk alım %1$s (%2$s)</string>
+    <string name="date_unknown">Tarih girilmemiş</string>
+    <string name="perf_value">Değer %1$s</string>
+    <string name="perf_invested">Yatırılan %1$s</string>
+    <string name="perf_pl">K/Z %1$s</string>
+    <string name="perf_no_dates">Performansı görmek için alımlarına tarih ekle</string>
+    <string name="perf_undated_excluded">Tarihi girilmemiş alımlar dahil değil</string>
 </resources>

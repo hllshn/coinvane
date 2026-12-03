@@ -8,14 +8,15 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Piyasa listelerinin saf mantığı (birim testli): liste türü (Hacim / Favoriler / Yükselenler / Düşenler),
+ * Piyasa listelerinin saf mantığı (birim testli): liste türü (Favoriler / Yükselenler / Düşenler / Tümü / Hacim artışı),
  * arama, minimum hacim, kolon sıralaması, piyasa hareketi sayıları ve hacim hareketlenmesi.
  * Dönemsel değişimi bilinmeyen (NaN) coin, o dönemin sıralamasına yanlış yüzdeyle girmez.
  */
 public final class CoinFilter {
-    public enum Type { VOLUME, FAVORITES, GAINERS, LOSERS }
+    /** VOLUME: "Tümü" (hacme göre). SURGE: listeyi {@link #volumeSurge} hazırlar, burada yalnızca süzülür. */
+    public enum Type { VOLUME, FAVORITES, GAINERS, LOSERS, SURGE }
 
-    public enum Sort { NATURAL, PRICE_DESC, PRICE_ASC, CHANGE_DESC, CHANGE_ASC }
+    public enum Sort { NATURAL, PRICE_DESC, PRICE_ASC, CHANGE_DESC, CHANGE_ASC, VOLUME_DESC, VOLUME_ASC }
 
     /** Seçili dönemdeki yüzde değişim; bilinmiyorsa NaN. */
     public interface Changes {
@@ -52,6 +53,8 @@ public final class CoinFilter {
     }
 
     static Comparator<Coin> comparator(Type type, Sort sort, Changes changes) {
+        // Hacim hareketlenmesinin doğal sırası (oran) gelen listede; List.sort kararlı olduğu için korunur
+        if (type == Type.SURGE && sort == Sort.NATURAL) return (a, b) -> 0;
         Comparator<Coin> byVolume = (a, b) -> Double.compare(b.quoteVolume, a.quoteVolume);
         // Değişimi bilinmeyenler her iki yönde de sona
         Comparator<Coin> changeDesc = (a, b) -> compareKnownFirst(changes.of(a), changes.of(b), true);
@@ -62,6 +65,8 @@ public final class CoinFilter {
             case PRICE_ASC: primary = (a, b) -> Double.compare(a.last, b.last); break;
             case CHANGE_DESC: primary = changeDesc; break;
             case CHANGE_ASC: primary = changeAsc; break;
+            case VOLUME_DESC: primary = byVolume; break;
+            case VOLUME_ASC: primary = (a, b) -> Double.compare(a.quoteVolume, b.quoteVolume); break;
             default:
                 // Doğal sıralama: Yükselenler en çok kazanan, Düşenler en çok kaybeden önce; diğerleri hacme göre
                 primary = type == Type.GAINERS ? changeDesc : type == Type.LOSERS ? changeAsc : byVolume;

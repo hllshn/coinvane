@@ -51,9 +51,7 @@
     <string name="profit_value">손익 %1$s (%2$s)</string>
     <string name="holding_title">보유 현황</string>
     <string name="holding_add">포트폴리오에 추가</string>
-    <string name="holding_edit">보유 수정</string>
     <string name="holding_amount">수량</string>
-    <string name="holding_avg_price">평균 매수가 (선택)</string>
     <string name="holding_avg_price_helper">손익 계산에 사용됩니다</string>
     <string name="holding_amount_value">%1$s %2$s</string>
     <string name="save">저장</string>
@@ -83,7 +81,6 @@
     <!-- v8: navigasyon -->
     <string name="nav_home">홈</string>
     <string name="nav_markets">마켓</string>
-    <string name="nav_explore">탐색</string>
     <string name="nav_profile">프로필</string>
     <!-- v8: dönemler (kısa) -->
     <string name="period_5m">5분</string>
@@ -93,7 +90,6 @@
     <string name="period_24h">24시간</string>
     <string name="period_7d">7일</string>
     <string name="period_30d">30일</string>
-    <string name="period_last">최근 %1$s</string>
     <string name="change_period">%1$s 변동</string>
     <string name="performance">성과</string>
     <string name="chart_interval_note">캔들 간격이며, 가격 변동 기간이 아닙니다</string>
@@ -109,7 +105,6 @@
     <string name="movement_flat">보합</string>
     <string name="volume_basis">24시간 거래량순</string>
     <string name="see_all_in_markets">마켓에서 모두 보기</string>
-    <string name="see_all">모두 보기</string>
     <string name="loading">불러오는 중…</string>
     <string name="loading_period">%1$s 변동 불러오는 중…</string>
     <string name="status_offline">오프라인</string>
@@ -120,7 +115,7 @@
     <string name="empty_losers">이 기간에 하락한 코인이 없습니다</string>
     <string name="empty_filtered">필터와 일치하는 코인이 없습니다</string>
     <string name="browse_markets">마켓 둘러보기</string>
-    <string name="col_coin">코인</string>
+    <string name="col_coin">코인 / 거래량</string>
     <string name="col_price">가격</string>
     <string name="col_change">변동 (%1$s)</string>
     <string name="sort_by">정렬: %1$s</string>
@@ -139,12 +134,6 @@
     <string name="done">완료</string>
     <string name="active_min_volume">최소 24시간 거래량: %1$s</string>
     <!-- v8: Keşfet -->
-    <string name="explore_featured">추천 목록</string>
-    <string name="featured_fast_gainers">단기 상승</string>
-    <string name="featured_top_losers">하락률 상위</string>
-    <string name="featured_volume_leaders">거래량 상위</string>
-    <string name="explore_movers">급등 코인</string>
-    <string name="explore_movers_caption">최근 1시간 상승률 상위</string>
     <string name="explore_volume_surge">거래량 급증</string>
     <string name="explore_volume_surge_caption">최근 1시간 거래량을 24시간 시간당 평균과 비교</string>
     <string name="volume_ratio">1시간 %1$s배</string>
@@ -179,4 +168,20 @@
     <string name="version">버전</string>
     <string name="licenses">오픈소스 라이선스</string>
     <string name="rate_app">Coinvane 평가하기</string>
+
+    <!-- 8.1 -->
+    <string name="tab_all_coins">전체</string>
+    <string name="sort_volume_desc">거래량: 높은 순</string>
+    <string name="sort_volume_asc">거래량: 낮은 순</string>
+    <string name="holding_buy_price">매수가 (선택)</string>
+    <string name="holding_buy_date">매수일</string>
+    <string name="holding_add_buy">매수 추가</string>
+    <string name="holding_avg_cost">평균 단가 %1$s</string>
+    <string name="holding_first_buy">첫 매수 %1$s (%2$s)</string>
+    <string name="date_unknown">날짜 미입력</string>
+    <string name="perf_value">평가액 %1$s</string>
+    <string name="perf_invested">투자액 %1$s</string>
+    <string name="perf_pl">손익 %1$s</string>
+    <string name="perf_no_dates">성과를 보려면 매수에 날짜를 추가하세요</string>
+    <string name="perf_undated_excluded">날짜가 없는 매수는 포함되지 않습니다</string>
 </resources>

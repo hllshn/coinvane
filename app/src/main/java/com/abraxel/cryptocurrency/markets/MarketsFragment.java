@@ -46,8 +46,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Piyasalar: v7'nin dört listesinin (Hacim, Favoriler, Yükselenler, Düşenler) tam ekran, dönem bazlı ve
- * sıralanabilir hali. Canlı fiyatlar satırları yerinde günceller; yeni sıralama yalnızca kullanıcı
+ * Piyasalar: Favoriler, Yükselenler, Düşenler, Tümü ve Hacim artışı (son 1 saatlik hacmin 24s saatlik
+ * ortalamasına oranı) listelerinin tam ekran, dönem bazlı ve sıralanabilir hali. Canlı fiyatlar satırları yerinde günceller; yeni sıralama yalnızca kullanıcı
  * kaydırmıyorken ya da filtre/dönem/sıralama değiştiğinde uygulanır.
  */
 public class MarketsFragment extends TabFragment implements CoinAdapter.Listener, MainActivity.Reselectable {
@@ -58,6 +58,8 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
     private static final String KEY_PERIOD = "markets_period";
     private static final String KEY_SORT = "markets_sort";
     private static final String KEY_MIN_VOLUME = "markets_min_volume";
+    /** Hacim artışında gürültüyü önlemek için en az 24s hacim (USD). */
+    private static final double SURGE_MIN_VOLUME_USD = 1_000_000;
 
     private FragmentMarketsBinding binding;
     private CoinAdapter adapter;
@@ -121,11 +123,13 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
             market.refreshNow();
         });
 
-        Selectors.addFilter(binding.types, CoinFilter.Type.VOLUME, R.string.tab_all, R.drawable.ic_volume);
         Selectors.addFilter(binding.types, CoinFilter.Type.FAVORITES, R.string.tab_favorites, R.drawable.ic_star_outline);
         Selectors.addFilter(binding.types, CoinFilter.Type.GAINERS, R.string.tab_gainers, R.drawable.ic_trending_up);
         Selectors.addFilter(binding.types, CoinFilter.Type.LOSERS, R.string.tab_losers, R.drawable.ic_trending_down);
+        Selectors.addFilter(binding.types, CoinFilter.Type.VOLUME, R.string.tab_all_coins, 0);
+        Selectors.addFilter(binding.types, CoinFilter.Type.SURGE, R.string.explore_volume_surge, R.drawable.ic_volume);
         Selectors.check(binding.types, type);
+        Selectors.reveal(binding.types); // varsayılan "Tümü" sağda: ekranın dışında kalmasın
         Selectors.<CoinFilter.Type>listen(binding.types, t -> {
             type = t;
             selectionChanged();
@@ -138,6 +142,8 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
             selectionChanged();
         });
 
+        binding.colCoin.setOnClickListener(v -> setSort(sort == CoinFilter.Sort.VOLUME_DESC ? CoinFilter.Sort.VOLUME_ASC
+                : sort == CoinFilter.Sort.VOLUME_ASC ? CoinFilter.Sort.NATURAL : CoinFilter.Sort.VOLUME_DESC));
         binding.colPrice.setOnClickListener(v -> setSort(sort == CoinFilter.Sort.PRICE_DESC ? CoinFilter.Sort.PRICE_ASC
                 : sort == CoinFilter.Sort.PRICE_ASC ? CoinFilter.Sort.NATURAL : CoinFilter.Sort.PRICE_DESC));
         binding.colChange.setOnClickListener(v -> setSort(sort == CoinFilter.Sort.CHANGE_DESC ? CoinFilter.Sort.CHANGE_ASC
@@ -198,7 +204,7 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
     /** Belirli liste ve dönemle göster; search: arama alanını aç. */
     public void open(CoinFilter.Type type, Period period, boolean search) {
         this.type = type;
-        if (type != CoinFilter.Type.VOLUME) {
+        if (!fixedPeriod(type)) {
             this.period = period;
             Settings.setUiString(requireContext(), KEY_PERIOD, period.name());
         }
@@ -219,8 +225,13 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
 
     // --- Seçimler ---
 
+    /** Tümü 24s hacme, Hacim artışı son 1 saate göre: dönem seçilmez. */
+    private static boolean fixedPeriod(CoinFilter.Type type) {
+        return type == CoinFilter.Type.VOLUME || type == CoinFilter.Type.SURGE;
+    }
+
     private Period listPeriod() {
-        return type == CoinFilter.Type.VOLUME ? Period.D1 : period;
+        return type == CoinFilter.Type.VOLUME ? Period.D1 : type == CoinFilter.Type.SURGE ? Period.H1 : period;
     }
 
     private void setSort(CoinFilter.Sort sort) {
@@ -240,11 +251,15 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
     }
 
     private void bindControls() {
-        boolean volume = type == CoinFilter.Type.VOLUME;
-        binding.periods.getRoot().setVisibility(volume ? View.GONE : View.VISIBLE);
-        binding.volumeBasis.setVisibility(volume ? View.VISIBLE : View.GONE);
+        boolean fixed = fixedPeriod(type);
+        binding.periods.getRoot().setVisibility(fixed ? View.GONE : View.VISIBLE);
+        // "24s hacme göre" notu yalnızca varsayılan sıralamada doğru
+        binding.volumeBasis.setVisibility(fixed && (sort == CoinFilter.Sort.NATURAL || type == CoinFilter.Type.SURGE) ? View.VISIBLE : View.GONE);
+        binding.volumeBasis.setText(type == CoinFilter.Type.SURGE ? R.string.explore_volume_surge_caption : R.string.volume_basis);
         String label = getString(Ui.periodLabel(listPeriod()));
         binding.colChange.setText(getString(R.string.col_change, label));
+        bindSortIcon(binding.colCoin, sort == CoinFilter.Sort.VOLUME_DESC, sort == CoinFilter.Sort.VOLUME_ASC);
+        binding.colCoin.setContentDescription(getString(R.string.sort_by, getString(R.string.tab_all)));
         bindSortIcon(binding.colPrice, sort == CoinFilter.Sort.PRICE_DESC, sort == CoinFilter.Sort.PRICE_ASC);
         bindSortIcon(binding.colChange, sort == CoinFilter.Sort.CHANGE_DESC, sort == CoinFilter.Sort.CHANGE_ASC);
         binding.colPrice.setContentDescription(getString(R.string.sort_by, getString(R.string.col_price)));
@@ -332,6 +347,8 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
         Selectors.addFilter(s.sort, CoinFilter.Sort.PRICE_ASC, R.string.sort_price_asc, 0);
         Selectors.addFilter(s.sort, CoinFilter.Sort.CHANGE_DESC, R.string.sort_change_desc, 0);
         Selectors.addFilter(s.sort, CoinFilter.Sort.CHANGE_ASC, R.string.sort_change_asc, 0);
+        Selectors.addFilter(s.sort, CoinFilter.Sort.VOLUME_DESC, R.string.sort_volume_desc, 0);
+        Selectors.addFilter(s.sort, CoinFilter.Sort.VOLUME_ASC, R.string.sort_volume_asc, 0);
         Selectors.check(s.sort, sort);
         Selectors.<CoinFilter.Sort>listen(s.sort, this::setSort);
         s.sortNote.setText(getString(R.string.filter_sort_note, getString(Ui.periodLabel(listPeriod()))));
@@ -387,7 +404,10 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
         if (resortPending && !touching) {
             resortPending = false;
             lastResort = android.os.SystemClock.uptimeMillis();
-            List<Coin> sorted = CoinFilter.apply(market.coins(), query, type, favorites, c -> market.change(c, p),
+            java.util.Collection<Coin> source = type == CoinFilter.Type.SURGE
+                    ? CoinFilter.volumeSurge(market.coins(), c -> market.windowVolume(c, Period.H1), SURGE_MIN_VOLUME_USD, Integer.MAX_VALUE)
+                    : market.coins();
+            List<Coin> sorted = CoinFilter.apply(source, query, type, favorites, c -> market.change(c, p),
                     sort, minVolumeUsd());
             order = new ArrayList<>(sorted.size());
             for (Coin c : sorted) order.add(c.symbol);
@@ -397,7 +417,12 @@ public class MarketsFragment extends TabFragment implements CoinAdapter.Listener
             Coin c = market.coin(symbol);
             if (c == null) continue;
             if (type == CoinFilter.Type.FAVORITES && !favorites.contains(symbol)) continue;
-            rows.add(new CoinRow(c, market.change(c, p), favorites.contains(symbol), Sparks.get(symbol, p), null));
+            String note = null;
+            if (type == CoinFilter.Type.SURGE) {
+                double ratio = CoinFilter.surgeRatio(c, market.windowVolume(c, Period.H1));
+                if (!Double.isNaN(ratio)) note = getString(R.string.volume_ratio, String.format(Ui.locale(context), "%.1f", ratio));
+            }
+            rows.add(new CoinRow(c, market.change(c, p), favorites.contains(symbol), Sparks.get(symbol, p), note));
         }
         boolean toTop = scrollTopPending && !resortPending;
         if (toTop) scrollTopPending = false;

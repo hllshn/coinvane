@@ -118,4 +118,19 @@ public class CoinFilterTest {
         assertEquals(3.0, CoinFilter.surgeRatio(btc, hour.get("BTCUSDT")), 1e-9);
         assertTrue(Double.isNaN(CoinFilter.surgeRatio(btc, Double.NaN)));
     }
+
+    @Test
+    public void volumeSort_bothDirections() {
+        assertEquals(Arrays.asList("BTC", "USDC", "SOL"), apply(CoinFilter.Type.VOLUME, day, CoinFilter.Sort.VOLUME_DESC).subList(0, 3));
+        assertEquals(Arrays.asList("ETH", "SOL", "USDC", "BTC"), apply(CoinFilter.Type.VOLUME, day, CoinFilter.Sort.VOLUME_ASC));
+    }
+
+    @Test
+    public void surge_naturalKeepsRatioOrder_otherSortsStillApply() {
+        List<Coin> ranked = Arrays.asList(sol, eth, btc); // volumeSurge sırası
+        assertEquals(Arrays.asList("SOL", "ETH", "BTC"), symbols(CoinFilter.apply(ranked, "", CoinFilter.Type.SURGE,
+                none, day, CoinFilter.Sort.NATURAL, 0)));
+        assertEquals(Arrays.asList("BTC", "SOL", "ETH"), symbols(CoinFilter.apply(ranked, "", CoinFilter.Type.SURGE,
+                none, day, CoinFilter.Sort.VOLUME_DESC, 0)));
+    }
 }

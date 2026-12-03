@@ -51,9 +51,7 @@
     <string name="profit_value">G/P %1$s (%2$s)</string>
     <string name="holding_title">Tu posición</string>
     <string name="holding_add">Añadir a la cartera</string>
-    <string name="holding_edit">Editar posición</string>
     <string name="holding_amount">Cantidad</string>
-    <string name="holding_avg_price">Precio medio de compra (opcional)</string>
     <string name="holding_avg_price_helper">Se usa para calcular ganancias y pérdidas</string>
     <string name="holding_amount_value">%1$s %2$s</string>
     <string name="save">Guardar</string>
@@ -85,7 +83,6 @@
     <!-- v8: navigasyon -->
     <string name="nav_home">Inicio</string>
     <string name="nav_markets">Mercados</string>
-    <string name="nav_explore">Explorar</string>
     <string name="nav_profile">Perfil</string>
     <!-- v8: dönemler (kısa) -->
     <string name="period_5m">5m</string>
@@ -95,7 +92,6 @@
     <string name="period_24h">24 h</string>
     <string name="period_7d">7 d</string>
     <string name="period_30d">30 d</string>
-    <string name="period_last">Periodo: %1$s</string>
     <string name="change_period">Cambio %1$s</string>
     <string name="performance">Rendimiento</string>
     <string name="chart_interval_note">Intervalo de velas, no el periodo de cambio de precio</string>
@@ -113,7 +109,6 @@
     <string name="movement_flat">Sin cambios</string>
     <string name="volume_basis">Ordenado por volumen 24 h</string>
     <string name="see_all_in_markets">Ver todo en Mercados</string>
-    <string name="see_all">Ver todo</string>
     <string name="loading">Cargando…</string>
     <string name="loading_period">Cargando cambios de %1$s…</string>
     <string name="status_offline">Sin conexión</string>
@@ -124,7 +119,7 @@
     <string name="empty_losers">Ninguna moneda baja en este periodo</string>
     <string name="empty_filtered">Ninguna moneda coincide con los filtros</string>
     <string name="browse_markets">Explorar mercados</string>
-    <string name="col_coin">Moneda</string>
+    <string name="col_coin">Moneda / Volumen</string>
     <string name="col_price">Precio</string>
     <string name="col_change">Cambio (%1$s)</string>
     <string name="sort_by">Orden: %1$s</string>
@@ -143,12 +138,6 @@
     <string name="done">Listo</string>
     <string name="active_min_volume">Vol. 24 h mín.: %1$s</string>
     <!-- v8: Keşfet -->
-    <string name="explore_featured">Listas destacadas</string>
-    <string name="featured_fast_gainers">Subidas a corto plazo</string>
-    <string name="featured_top_losers">Mayores caídas</string>
-    <string name="featured_volume_leaders">Líderes en volumen</string>
-    <string name="explore_movers">En movimiento</string>
-    <string name="explore_movers_caption">Mayores subidas de la última hora</string>
     <string name="explore_volume_surge">Aumento de volumen</string>
     <string name="explore_volume_surge_caption">Volumen de la última hora frente a su media horaria de 24 h</string>
     <string name="volume_ratio">Vol. 1 h %1$s× media</string>
@@ -185,4 +174,20 @@
     <string name="version">Versión</string>
     <string name="licenses">Licencias de código abierto</string>
     <string name="rate_app">Valorar Coinvane</string>
+
+    <!-- 8.1 -->
+    <string name="tab_all_coins">Todas</string>
+    <string name="sort_volume_desc">Volumen: de mayor a menor</string>
+    <string name="sort_volume_asc">Volumen: de menor a mayor</string>
+    <string name="holding_buy_price">Precio de compra (opcional)</string>
+    <string name="holding_buy_date">Fecha de compra</string>
+    <string name="holding_add_buy">Añadir compra</string>
+    <string name="holding_avg_cost">Coste medio %1$s</string>
+    <string name="holding_first_buy">Primera compra %1$s (%2$s)</string>
+    <string name="date_unknown">Sin fecha</string>
+    <string name="perf_value">Valor %1$s</string>
+    <string name="perf_invested">Invertido %1$s</string>
+    <string name="perf_pl">G/P %1$s</string>
+    <string name="perf_no_dates">Añade fechas a tus compras para ver el rendimiento</string>
+    <string name="perf_undated_excluded">No se incluyen las compras sin fecha</string>
 </resources>

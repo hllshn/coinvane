@@ -51,9 +51,7 @@
     <string name="profit_value">П/У %1$s (%2$s)</string>
     <string name="holding_title">Ваша позиция</string>
     <string name="holding_add">Добавить в портфель</string>
-    <string name="holding_edit">Изменить позицию</string>
     <string name="holding_amount">Количество</string>
-    <string name="holding_avg_price">Средняя цена покупки (необязательно)</string>
     <string name="holding_avg_price_helper">Используется для расчёта прибыли и убытков</string>
     <string name="holding_amount_value">%1$s %2$s</string>
     <string name="save">Сохранить</string>
@@ -86,7 +84,6 @@
     <!-- v8: navigasyon -->
     <string name="nav_home">Главная</string>
     <string name="nav_markets">Рынки</string>
-    <string name="nav_explore">Обзор</string>
     <string name="nav_profile">Профиль</string>
     <!-- v8: dönemler (kısa) -->
     <string name="period_5m">5м</string>
@@ -96,9 +93,8 @@
     <string name="period_24h">24ч</string>
     <string name="period_7d">7д</string>
     <string name="period_30d">30д</string>
-    <string name="period_last">За %1$s</string>
     <string name="change_period">Изменение за %1$s</string>
-    <string name="performance">Динамика</string>
+    <string name="performance">Доходность</string>
     <string name="chart_interval_note">Интервал свечей, а не период изменения цены</string>
     <!-- v8: Ana Sayfa -->
     <string name="market_overview">Обзор рынка</string>
@@ -115,7 +111,6 @@
     <string name="movement_flat">Без изменений</string>
     <string name="volume_basis">По объёму за 24 ч</string>
     <string name="see_all_in_markets">Все в разделе «Рынки»</string>
-    <string name="see_all">Все</string>
     <string name="loading">Загрузка…</string>
     <string name="loading_period">Загрузка изменений за %1$s…</string>
     <string name="status_offline">Нет сети</string>
@@ -126,7 +121,7 @@
     <string name="empty_losers">За этот период нет падающих монет</string>
     <string name="empty_filtered">Нет монет, подходящих под фильтры</string>
     <string name="browse_markets">Перейти к рынкам</string>
-    <string name="col_coin">Монета</string>
+    <string name="col_coin">Монета / Объём</string>
     <string name="col_price">Цена</string>
     <string name="col_change">Изм. (%1$s)</string>
     <string name="sort_by">Сортировка: %1$s</string>
@@ -145,12 +140,6 @@
     <string name="done">Готово</string>
     <string name="active_min_volume">Мин. объём за 24 ч: %1$s</string>
     <!-- v8: Keşfet -->
-    <string name="explore_featured">Подборки</string>
-    <string name="featured_fast_gainers">Быстрый рост</string>
-    <string name="featured_top_losers">Лидеры падения</string>
-    <string name="featured_volume_leaders">Лидеры по объёму</string>
-    <string name="explore_movers">В движении</string>
-    <string name="explore_movers_caption">Лидеры роста за последний час</string>
     <string name="explore_volume_surge">Всплеск объёма</string>
     <string name="explore_volume_surge_caption">Объём за последний час в сравнении со среднечасовым за 24 ч</string>
     <string name="volume_ratio">Объём 1ч %1$s× ср.</string>
@@ -188,4 +177,20 @@
     <string name="version">Версия</string>
     <string name="licenses">Лицензии открытого ПО</string>
     <string name="rate_app">Оценить Coinvane</string>
+
+    <!-- 8.1 -->
+    <string name="tab_all_coins">Все</string>
+    <string name="sort_volume_desc">Объём: по убыванию</string>
+    <string name="sort_volume_asc">Объём: по возрастанию</string>
+    <string name="holding_buy_price">Цена покупки (необязательно)</string>
+    <string name="holding_buy_date">Дата покупки</string>
+    <string name="holding_add_buy">Добавить покупку</string>
+    <string name="holding_avg_cost">Ср. цена %1$s</string>
+    <string name="holding_first_buy">Первая покупка %1$s (%2$s)</string>
+    <string name="date_unknown">Дата не указана</string>
+    <string name="perf_value">Стоимость %1$s</string>
+    <string name="perf_invested">Вложено %1$s</string>
+    <string name="perf_pl">П/У %1$s</string>
+    <string name="perf_no_dates">Добавьте даты покупок, чтобы увидеть доходность</string>
+    <string name="perf_undated_excluded">Покупки без даты не учитываются</string>
 </resources>

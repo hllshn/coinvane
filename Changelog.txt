@@ -1,3 +1,14 @@
+V. 8.1.0 — Alımlar, performans ve piyasa listeleri
+Portföy: aynı coinden farklı fiyat/miktar/tarihte alımlar ayrı kaydedilir (önceden üzerine yazılıyordu)
+Ortalama maliyet ve K/Z tüm alımlardan hesaplanır; ilk alım tarihi ve ne zamandır tutulduğu görünür
+Alım tarihi takvimden seçilir; her alım coin detayından düzenlenip silinebilir
+Yeni Performans görünümü: tarihli alımlar ve Binance günlük kapanışlarıyla portföy değeri ve yatırılan tutar
+Piyasalar: Düşenler'den sonra Tümü ve Hacim artışı (son 1 saat / 24s ortalama) listeleri
+Coin / Hacim başlığı ve filtre menüsüyle hacme göre sıralama
+Keşfet sekmesi kaldırıldı; tek farkı olan hacim artışı Piyasalar'da
+Coin detayı: mum bilgi kartı ekrandan taşmıyor, kaydırırken tarih etiketleri titremiyor
+Coin detayı: Fiyat alarmı ve Portföy butonları tek satırda
+
 V. 8.0.0 — Yeni arayüz ve gezinme
 Alt menü: Ana Sayfa, Piyasalar, Keşfet, Portföy, Profil
 Ana Sayfa: BTC/ETH özeti, yükselen/düşen/değişmeyen sayıları, en hareketli 5 coin

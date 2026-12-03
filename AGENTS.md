@@ -4,7 +4,8 @@
 
 **Coinvane** — single-module Android app (`:app`): live prices for actively traded Binance USDT pairs (~500) shown in
 the user's currency (25) and language (11), period-based gainers/losers, charts, price alerts, portfolio, home screen
-widget. v8 UI: one `MainActivity` with a fixed bottom navigation (Home, Markets, Explore, Portfolio, Profile).
+widget. v8 UI: one `MainActivity` with a fixed bottom navigation (Home, Markets, Portfolio, Profile). Explore was removed in 8.1 (its only
+unique list, volume surge, is a Markets list).
 Plain **Java** (no Kotlin), View XML + ViewBinding (no Compose), Material 3.
 Package / applicationId stays `com.abraxel.cryptocurrency` (existing Play listing) — do not rename it.
 
@@ -37,19 +38,24 @@ compileSdk/targetSdk 37, minSdk 26, Java 17.
 - `data/PriceSocket` — one WebSocket per screen to `data-stream.binance.vision/stream`; `setStreams()` diffs
   SUBSCRIBE/UNSUBSCRIBE. Opened in `onStart`, closed in `onStop` (no background service).
 - UI: `ui/TabFragment` (tabs are shown/hidden; only the visible one listens), `ui/CoinAdapter` + `item_coin` is the
-  shared row (Home, Markets, Explore). Lists re-sort only when the user isn't scrolling (and at most every 5 s on
-  live ticks) — rows must not jump under the finger. `home/`, `markets/`, `explore/`, `profile/` packages.
+  shared row (Home, Markets). Lists re-sort only when the user isn't scrolling (and at most every 5 s on
+  live ticks) — rows must not jump under the finger. `home/`, `markets/`, `profile/` packages.
 - `data/Fx` — USD→fiat rates from open.er-api.com, cached in prefs, refreshed when older than 6 h.
 - `data/Store` — favorites, alerts (cached in memory), portfolio holdings in SharedPreferences. Migrates v6 data
   (`BTCTRY` symbols, TRY alert targets) on read.
 - `data/Settings` — currency, theme (default dark since v8), dynamic colors, remembered UI choices (`ui_*` keys). Language is stored by AppCompat (`setApplicationLocales`,
   `autoStoreLocales` service in the manifest; `generateLocaleConfig` for Android 13+ system settings).
 - `alerts/Alerts.check()` fires alerts from live ticks; `PriceAlertWorker` (WorkManager, 15 min) when the app is closed.
-- `portfolio/` — `Holding`, `Totals`, `Allocation` (pure, tested), `PortfolioFragment`, `HoldingDialog` (shared with
-  coin detail), `CoinPicker`. No performance history is stored, so there is no "Performance" view.
+- `portfolio/` — `Holding` (list of `Lot`s: amount, USD price or 0, UTC-midnight date or 0), `Totals`, `Allocation`,
+  `History` (pure, tested), `PortfolioFragment`, `HoldingDialog` (add/edit one purchase; shared with coin detail),
+  `CoinPicker`, `PerformanceChart`. v8.0 holdings (`amount` + `avgCostUsd`) are read as one undated lot.
+  Performance = dated lots × Binance 1d closes (max 1000 days, one request per coin); undated lots are excluded,
+  never back-filled. Values use today's FX rate.
 - `alerts/AlertsActivity` — list of active alerts (bell on Home, row in Profile). Not a notification center.
 - `widget/PriceWidget` — AppWidgetProvider + `UpdateWorker`; refreshed when favorites change.
 - `chart/CandleChart` — MPAndroidChart `CombinedChart`: candles/line + volume bars, index-based X axis.
+  `CandleMarkerView` needs `setChartView` (else it ignores edge logic and overflows). `EdgeSafeXAxisRenderer` skips
+  labels that would be clipped; the price axis width is fixed per data set so labels don't flicker while panning.
 
 ## Gotchas
 

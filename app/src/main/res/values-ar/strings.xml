@@ -51,9 +51,7 @@
     <string name="profit_value">الربح/الخسارة %1$s (%2$s)</string>
     <string name="holding_title">حيازتك</string>
     <string name="holding_add">إضافة إلى المحفظة</string>
-    <string name="holding_edit">تعديل الحيازة</string>
     <string name="holding_amount">الكمية</string>
-    <string name="holding_avg_price">متوسط سعر الشراء (اختياري)</string>
     <string name="holding_avg_price_helper">يُستخدم لحساب الربح والخسارة</string>
     <string name="holding_amount_value">%1$s %2$s</string>
     <string name="save">حفظ</string>
@@ -88,7 +86,6 @@
     <!-- v8: navigasyon -->
     <string name="nav_home">الرئيسية</string>
     <string name="nav_markets">الأسواق</string>
-    <string name="nav_explore">استكشاف</string>
     <string name="nav_profile">حسابي</string>
     <!-- v8: dönemler (kısa) -->
     <string name="period_5m">5د</string>
@@ -98,7 +95,6 @@
     <string name="period_24h">24س</string>
     <string name="period_7d">7ي</string>
     <string name="period_30d">30ي</string>
-    <string name="period_last">آخر %1$s</string>
     <string name="change_period">تغير %1$s</string>
     <string name="performance">الأداء</string>
     <string name="chart_interval_note">فاصل الشموع، وليس فترة تغير السعر</string>
@@ -119,7 +115,6 @@
     <string name="movement_flat">دون تغيير</string>
     <string name="volume_basis">مرتبة حسب حجم 24 س</string>
     <string name="see_all_in_markets">عرض الكل في الأسواق</string>
-    <string name="see_all">عرض الكل</string>
     <string name="loading">جارٍ التحميل…</string>
     <string name="loading_period">جارٍ تحميل تغيرات %1$s…</string>
     <string name="status_offline">غير متصل</string>
@@ -130,7 +125,7 @@
     <string name="empty_losers">لا توجد عملات هابطة في هذه الفترة</string>
     <string name="empty_filtered">لا توجد عملات مطابقة للفلاتر</string>
     <string name="browse_markets">تصفّح الأسواق</string>
-    <string name="col_coin">العملة</string>
+    <string name="col_coin">العملة / الحجم</string>
     <string name="col_price">السعر</string>
     <string name="col_change">التغير (%1$s)</string>
     <string name="sort_by">الترتيب: %1$s</string>
@@ -149,12 +144,6 @@
     <string name="done">تم</string>
     <string name="active_min_volume">أدنى حجم 24 س: %1$s</string>
     <!-- v8: Keşfet -->
-    <string name="explore_featured">قوائم مميزة</string>
-    <string name="featured_fast_gainers">صاعدة على المدى القصير</string>
-    <string name="featured_top_losers">الأكثر هبوطًا</string>
-    <string name="featured_volume_leaders">الأعلى حجمًا</string>
-    <string name="explore_movers">الأكثر حركة</string>
-    <string name="explore_movers_caption">الأكثر صعودًا خلال الساعة الأخيرة</string>
     <string name="explore_volume_surge">قفزة في الحجم</string>
     <string name="explore_volume_surge_caption">حجم الساعة الأخيرة مقارنةً بمتوسطه بالساعة خلال 24 س</string>
     <string name="volume_ratio">حجم 1س %1$s× المتوسط</string>
@@ -194,4 +183,20 @@
     <string name="version">الإصدار</string>
     <string name="licenses">تراخيص المصادر المفتوحة</string>
     <string name="rate_app">قيّم Coinvane</string>
+
+    <!-- 8.1 -->
+    <string name="tab_all_coins">الكل</string>
+    <string name="sort_volume_desc">الحجم: من الأعلى إلى الأدنى</string>
+    <string name="sort_volume_asc">الحجم: من الأدنى إلى الأعلى</string>
+    <string name="holding_buy_price">سعر الشراء (اختياري)</string>
+    <string name="holding_buy_date">تاريخ الشراء</string>
+    <string name="holding_add_buy">إضافة عملية شراء</string>
+    <string name="holding_avg_cost">متوسط التكلفة %1$s</string>
+    <string name="holding_first_buy">أول شراء %1$s (%2$s)</string>
+    <string name="date_unknown">التاريخ غير محدد</string>
+    <string name="perf_value">القيمة %1$s</string>
+    <string name="perf_invested">المستثمر %1$s</string>
+    <string name="perf_pl">الربح/الخسارة %1$s</string>
+    <string name="perf_no_dates">أضف تواريخ الشراء لعرض الأداء</string>
+    <string name="perf_undated_excluded">عمليات الشراء بدون تاريخ غير مشمولة</string>
 </resources>

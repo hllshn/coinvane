@@ -24,6 +24,7 @@ import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.data.LineData;
 import com.github.mikephil.charting.data.LineDataSet;
 import com.github.mikephil.charting.formatter.ValueFormatter;
+import com.github.mikephil.charting.utils.Utils;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -76,7 +77,10 @@ public final class CandleChart {
         chart.setMinOffset(0f);
         chart.setExtraBottomOffset(4f);
         marker = new CandleMarkerView(context, times, money);
+        marker.setChartView(chart); // yoksa getChartView() null kalır ve kart dokunulan noktadan sağa taşar
         chart.setMarker(marker);
+
+        chart.setXAxisRenderer(new EdgeSafeXAxisRenderer(chart));
 
         XAxis x = chart.getXAxis();
         x.setPosition(XAxis.XAxisPosition.BOTTOM);
@@ -85,7 +89,6 @@ public final class CandleChart {
         x.setTextColor(text);
         x.setGranularity(1f);
         x.setLabelCount(4);
-        x.setAvoidFirstLastClipping(true);
         x.setValueFormatter(new ValueFormatter() {
             @Override
             public String getFormattedValue(float value) {
@@ -199,6 +202,7 @@ public final class CandleChart {
         volume.setValues(volumeEntries);
         volume.setColors(volumeColors);
         chart.getAxisLeft().setAxisMaximum((float) maxVolume * 4f);
+        fixPriceAxisWidth(list);
 
         CombinedData data = new CombinedData();
         data.setData(new CandleData(candles));
@@ -245,6 +249,21 @@ public final class CandleChart {
         chart.getData().notifyDataChanged();
         chart.notifyDataSetChanged();
         chart.invalidate();
+    }
+
+    /**
+     * Fiyat ekseni genişliği kaydırırken görünen mumlara göre değişirse çizim alanı da daralıp genişler ve tarih
+     * etiketleri kenarda kıpraşır. Genişlik tüm verinin en geniş etiketine sabitlenir.
+     */
+    private void fixPriceAxisWidth(List<Candle> list) {
+        Paint paint = chart.getRendererRightYAxis().getPaintAxisLabels();
+        float widest = 0;
+        for (Candle c : list) {
+            widest = Math.max(widest, Utils.calcTextWidth(paint, money.number(money.convert(c.high))));
+            widest = Math.max(widest, Utils.calcTextWidth(paint, money.number(money.convert(c.low))));
+        }
+        YAxis price = chart.getAxisRight();
+        price.setMinWidth(Utils.convertPixelsToDp(widest * 1.15f + price.getXOffset() * 2));
     }
 
     private CandleEntry candleEntry(int index, Candle c) {

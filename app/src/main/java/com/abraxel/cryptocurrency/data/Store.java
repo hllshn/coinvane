@@ -128,12 +128,16 @@ public final class Store {
         return map;
     }
 
-    /** amount 0 ise pozisyon silinir. */
+    /** Alımı kalmayan pozisyon silinir. */
     public static void setHolding(Context context, Holding holding) {
         Map<String, Holding> map = holdings(context);
-        if (holding.amount > 0) map.put(holding.symbol, holding);
+        if (!holding.lots.isEmpty()) map.put(holding.symbol, holding);
         else map.remove(holding.symbol);
         prefs(context).edit().putString(HOLDINGS, encode(map.values(), Holding::toJson)).apply();
+    }
+
+    public static void removeHolding(Context context, String symbol) {
+        setHolding(context, new Holding(symbol, new ArrayList<>()));
     }
 
     // --- JSON yardımcıları ---

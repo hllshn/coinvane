@@ -52,9 +52,7 @@
     <string name="profit_value">P/L %1$s (%2$s)</string>
     <string name="holding_title">Your holding</string>
     <string name="holding_add">Add to portfolio</string>
-    <string name="holding_edit">Edit holding</string>
     <string name="holding_amount">Amount</string>
-    <string name="holding_avg_price">Average buy price (optional)</string>
     <string name="holding_avg_price_helper">Used to calculate profit and loss</string>
     <string name="holding_amount_value">%1$s %2$s</string>
     <string name="save">Save</string>
@@ -86,7 +84,6 @@
     <!-- v8: navigasyon -->
     <string name="nav_home">Home</string>
     <string name="nav_markets">Markets</string>
-    <string name="nav_explore">Explore</string>
     <string name="nav_profile">Profile</string>
     <!-- v8: dönemler (kısa) -->
     <string name="period_5m">5m</string>
@@ -96,7 +93,6 @@
     <string name="period_24h">24h</string>
     <string name="period_7d">7d</string>
     <string name="period_30d">30d</string>
-    <string name="period_last">Last %1$s</string>
     <string name="change_period">%1$s change</string>
     <string name="performance">Performance</string>
     <string name="chart_interval_note">Candle interval, not the price change period</string>
@@ -113,7 +109,6 @@
     <string name="movement_flat">Unchanged</string>
     <string name="volume_basis">Sorted by 24h volume</string>
     <string name="see_all_in_markets">See all in Markets</string>
-    <string name="see_all">See all</string>
     <string name="loading">Loading…</string>
     <string name="loading_period">Loading %1$s changes…</string>
     <string name="status_offline">Offline</string>
@@ -124,7 +119,7 @@
     <string name="empty_losers">No coins are down in this period</string>
     <string name="empty_filtered">No coins match the filters</string>
     <string name="browse_markets">Browse markets</string>
-    <string name="col_coin">Coin</string>
+    <string name="col_coin">Coin / Volume</string>
     <string name="col_price">Price</string>
     <string name="col_change">Change (%1$s)</string>
     <string name="sort_by">Sort: %1$s</string>
@@ -143,12 +138,6 @@
     <string name="done">Done</string>
     <string name="active_min_volume">Min. 24h volume: %1$s</string>
     <!-- v8: Keşfet -->
-    <string name="explore_featured">Featured lists</string>
-    <string name="featured_fast_gainers">Short-term gainers</string>
-    <string name="featured_top_losers">Top losers</string>
-    <string name="featured_volume_leaders">Volume leaders</string>
-    <string name="explore_movers">Movers</string>
-    <string name="explore_movers_caption">Biggest gainers in the last hour</string>
     <string name="explore_volume_surge">Volume surge</string>
     <string name="explore_volume_surge_caption">Last hour’s volume compared with its 24h hourly average</string>
     <string name="volume_ratio">1h vol. %1$s× avg</string>
@@ -185,4 +174,20 @@
     <string name="version">Version</string>
     <string name="licenses">Open-source licenses</string>
     <string name="rate_app">Rate Coinvane</string>
+
+    <!-- 8.1 -->
+    <string name="tab_all_coins">All</string>
+    <string name="sort_volume_desc">Volume: high to low</string>
+    <string name="sort_volume_asc">Volume: low to high</string>
+    <string name="holding_buy_price">Buy price (optional)</string>
+    <string name="holding_buy_date">Buy date</string>
+    <string name="holding_add_buy">Add purchase</string>
+    <string name="holding_avg_cost">Avg. cost %1$s</string>
+    <string name="holding_first_buy">First buy %1$s (%2$s)</string>
+    <string name="date_unknown">Date not set</string>
+    <string name="perf_value">Value %1$s</string>
+    <string name="perf_invested">Invested %1$s</string>
+    <string name="perf_pl">P/L %1$s</string>
+    <string name="perf_no_dates">Add buy dates to your purchases to see performance</string>
+    <string name="perf_undated_excluded">Purchases without a date are not included</string>
 </resources>

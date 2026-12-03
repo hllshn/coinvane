@@ -51,9 +51,7 @@
     <string name="profit_value">損益 %1$s (%2$s)</string>
     <string name="holding_title">保有</string>
     <string name="holding_add">ポートフォリオに追加</string>
-    <string name="holding_edit">保有を編集</string>
     <string name="holding_amount">数量</string>
-    <string name="holding_avg_price">平均取得価格（任意）</string>
     <string name="holding_avg_price_helper">損益の計算に使用します</string>
     <string name="holding_amount_value">%1$s %2$s</string>
     <string name="save">保存</string>
@@ -83,7 +81,6 @@
     <!-- v8: navigasyon -->
     <string name="nav_home">ホーム</string>
     <string name="nav_markets">マーケット</string>
-    <string name="nav_explore">探索</string>
     <string name="nav_profile">プロフィール</string>
     <!-- v8: dönemler (kısa) -->
     <string name="period_5m">5分</string>
@@ -93,7 +90,6 @@
     <string name="period_24h">24時間</string>
     <string name="period_7d">7日</string>
     <string name="period_30d">30日</string>
-    <string name="period_last">直近%1$s</string>
     <string name="change_period">%1$s変動</string>
     <string name="performance">パフォーマンス</string>
     <string name="chart_interval_note">ローソク足の間隔です（価格変動の期間ではありません）</string>
@@ -109,7 +105,6 @@
     <string name="movement_flat">変動なし</string>
     <string name="volume_basis">24時間出来高順</string>
     <string name="see_all_in_markets">マーケットですべて表示</string>
-    <string name="see_all">すべて表示</string>
     <string name="loading">読み込み中…</string>
     <string name="loading_period">%1$sの変動を読み込み中…</string>
     <string name="status_offline">オフライン</string>
@@ -120,7 +115,7 @@
     <string name="empty_losers">この期間に下落したコインはありません</string>
     <string name="empty_filtered">フィルターに一致するコインはありません</string>
     <string name="browse_markets">マーケットを見る</string>
-    <string name="col_coin">コイン</string>
+    <string name="col_coin">コイン / 出来高</string>
     <string name="col_price">価格</string>
     <string name="col_change">変動 (%1$s)</string>
     <string name="sort_by">並び替え: %1$s</string>
@@ -139,12 +134,6 @@
     <string name="done">完了</string>
     <string name="active_min_volume">最低24時間出来高: %1$s</string>
     <!-- v8: Keşfet -->
-    <string name="explore_featured">注目リスト</string>
-    <string name="featured_fast_gainers">短期上昇</string>
-    <string name="featured_top_losers">下落率上位</string>
-    <string name="featured_volume_leaders">出来高上位</string>
-    <string name="explore_movers">値動き上位</string>
-    <string name="explore_movers_caption">直近1時間の上昇率上位</string>
     <string name="explore_volume_surge">出来高急増</string>
     <string name="explore_volume_surge_caption">直近1時間の出来高と24時間の1時間あたり平均との比較</string>
     <string name="volume_ratio">1時間 %1$s倍</string>
@@ -179,4 +168,20 @@
     <string name="version">バージョン</string>
     <string name="licenses">オープンソースライセンス</string>
     <string name="rate_app">Coinvaneを評価</string>
+
+    <!-- 8.1 -->
+    <string name="tab_all_coins">すべて</string>
+    <string name="sort_volume_desc">出来高: 多い順</string>
+    <string name="sort_volume_asc">出来高: 少ない順</string>
+    <string name="holding_buy_price">購入価格（任意）</string>
+    <string name="holding_buy_date">購入日</string>
+    <string name="holding_add_buy">購入を追加</string>
+    <string name="holding_avg_cost">平均取得単価 %1$s</string>
+    <string name="holding_first_buy">初回購入 %1$s（%2$s）</string>
+    <string name="date_unknown">日付未設定</string>
+    <string name="perf_value">評価額 %1$s</string>
+    <string name="perf_invested">投資額 %1$s</string>
+    <string name="perf_pl">損益 %1$s</string>
+    <string name="perf_no_dates">パフォーマンスを表示するには購入日を追加してください</string>
+    <string name="perf_undated_excluded">日付のない購入は含まれません</string>
 </resources>

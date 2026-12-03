@@ -23,7 +23,6 @@ import com.abraxel.cryptocurrency.data.Fx;
 import com.abraxel.cryptocurrency.data.Market;
 import com.abraxel.cryptocurrency.data.Period;
 import com.abraxel.cryptocurrency.databinding.ActivityMainBinding;
-import com.abraxel.cryptocurrency.explore.ExploreFragment;
 import com.abraxel.cryptocurrency.home.HomeFragment;
 import com.abraxel.cryptocurrency.markets.MarketsFragment;
 import com.abraxel.cryptocurrency.portfolio.PortfolioFragment;
@@ -35,8 +34,8 @@ import com.abraxel.cryptocurrency.profile.ProfileFragment;
  */
 public class MainActivity extends AppCompatActivity {
     private static final String STATE_TAB = "tab";
-    private static final int[] TAB_IDS = {R.id.nav_home, R.id.nav_markets, R.id.nav_explore, R.id.nav_portfolio, R.id.nav_profile};
-    private static final String[] TAB_TAGS = {"home", "markets", "explore", "portfolio", "profile"};
+    private static final int[] TAB_IDS = {R.id.nav_home, R.id.nav_markets, R.id.nav_portfolio, R.id.nav_profile};
+    private static final String[] TAB_TAGS = {"home", "markets", "portfolio", "profile"};
 
     private ActivityMainBinding binding;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -139,7 +138,6 @@ public class MainActivity extends AppCompatActivity {
 
     private static Fragment create(@IdRes int id) {
         if (id == R.id.nav_markets) return new MarketsFragment();
-        if (id == R.id.nav_explore) return new ExploreFragment();
         if (id == R.id.nav_portfolio) return new PortfolioFragment();
         if (id == R.id.nav_profile) return new ProfileFragment();
         return new HomeFragment();
@@ -162,7 +160,7 @@ public class MainActivity extends AppCompatActivity {
         t.commitNow();
     }
 
-    /** Piyasalar'ı belirli liste ve dönemle açar (Ana Sayfa / Keşfet'ten "Tümünü gör"). */
+    /** Piyasalar'ı belirli liste ve dönemle açar (Ana Sayfa'dan "Tümünü gör"). */
     public void openMarkets(CoinFilter.Type type, Period period, boolean search) {
         binding.nav.setSelectedItemId(R.id.nav_markets);
         Fragment f = getSupportFragmentManager().findFragmentByTag(tagOf(R.id.nav_markets));

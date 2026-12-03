@@ -15,6 +15,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.abraxel.cryptocurrency.CoinDetailActivity;
 import com.abraxel.cryptocurrency.R;
 import com.abraxel.cryptocurrency.Ui;
+import com.abraxel.cryptocurrency.data.Binance;
+import com.abraxel.cryptocurrency.data.Candle;
 import com.abraxel.cryptocurrency.data.Coin;
 import com.abraxel.cryptocurrency.data.CoinFilter;
 import com.abraxel.cryptocurrency.data.Format;
@@ -33,15 +35,22 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.NavigableMap;
+import java.util.TreeMap;
+
+import okhttp3.Call;
 
 /**
- * Portföy: toplam bakiye, 24s değişim ve maliyet bazlı toplam K/Z (ayrı ayrı), varlık listesi ve dağılım.
- * Tarihsel portföy değeri saklanmadığı için "Performans" görünümü yoktur.
+ * Portföy: toplam bakiye, 24s değişim ve maliyet bazlı toplam K/Z (ayrı ayrı), varlık listesi, dağılım ve
+ * performans (tarihli alımlar + Binance günlük kapanışlarıyla hesaplanan günlük değer).
  */
 public class PortfolioFragment extends TabFragment {
     private static final String STATE_VIEW = "view";
     private static final String VIEW_ASSETS = "assets";
     private static final String VIEW_ALLOCATION = "allocation";
+    private static final String VIEW_PERFORMANCE = "performance";
+    /** Binance klines tek istekte en fazla 1000 mum döner. */
+    private static final int MAX_DAYS = 1000;
     private static final int MAX_SLICES = 7;
 
     private FragmentPortfolioBinding binding;
@@ -49,6 +58,14 @@ public class PortfolioFragment extends TabFragment {
     private Map<String, Holding> holdings = new HashMap<>();
     private Money money;
     private String view = VIEW_ASSETS;
+    private PerformanceChart performance;
+    /** Yüklü kapanışların ait olduğu sembol+başlangıç; değişince yeniden yüklenir. */
+    private String closesKey;
+    /** Grafikte gösterilen veri; her canlı fiyat tikinde yeniden çizilip seçim sıfırlanmasın. */
+    private String shownKey;
+    private boolean closesFailed;
+    private final Map<String, NavigableMap<Long, Double>> closes = new HashMap<>();
+    private final List<Call> closeCalls = new ArrayList<>();
 
     @Nullable
     @Override
@@ -65,9 +82,12 @@ public class PortfolioFragment extends TabFragment {
         com.abraxel.cryptocurrency.ui.CoinAdapter.addDividers(binding.list);
         Selectors.addFilter(binding.views, VIEW_ASSETS, R.string.assets, 0);
         Selectors.addFilter(binding.views, VIEW_ALLOCATION, R.string.allocation, 0);
+        Selectors.addFilter(binding.views, VIEW_PERFORMANCE, R.string.performance, 0);
+        performance = new PerformanceChart(binding.perfChart, binding.perfSelected);
         Selectors.check(binding.views, view);
         Selectors.<String>listen(binding.views, value -> {
             view = value;
+            if (closesFailed) closesKey = null; // hatadan sonra yeniden dene
             render();
         });
         binding.add.setOnClickListener(x -> addAsset());
@@ -83,6 +103,9 @@ public class PortfolioFragment extends TabFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        for (Call c : closeCalls) c.cancel();
+        closeCalls.clear();
+        closesKey = null;
         binding = null;
     }
 
@@ -139,7 +162,7 @@ public class PortfolioFragment extends TabFragment {
         boolean anyCost = false, allCost = true;
         for (Holding h : holdings.values()) {
             if (h.hasCost()) anyCost = true;
-            else allCost = false;
+            if (!h.fullyCosted()) allCost = false;
         }
         if (known && t.cost > 0) {
             binding.profit.setText(getString(R.string.amount_percent, money.signed(money.convert(t.profit)),
@@ -156,8 +179,11 @@ public class PortfolioFragment extends TabFragment {
         binding.empty.setVisibility(empty ? View.VISIBLE : View.GONE);
         binding.sectionBar.setVisibility(empty ? View.GONE : View.VISIBLE);
         boolean allocation = VIEW_ALLOCATION.equals(view) && !empty;
-        binding.list.setVisibility(!empty && !allocation ? View.VISIBLE : View.GONE);
+        boolean perf = VIEW_PERFORMANCE.equals(view) && !empty;
+        binding.list.setVisibility(!empty && !allocation && !perf ? View.VISIBLE : View.GONE);
         binding.allocation.setVisibility(allocation ? View.VISIBLE : View.GONE);
+        binding.performance.setVisibility(perf ? View.VISIBLE : View.GONE);
+        if (perf) renderPerformance();
 
         List<Holding> rows = new ArrayList<>(holdings.values());
         rows.sort((a, b) -> Double.compare(value(b), value(a)));
@@ -187,6 +213,80 @@ public class PortfolioFragment extends TabFragment {
         binding.allocationBar.setColors(colors);
     }
 
+    // --- Performans ---
+
+    private void renderPerformance() {
+        long start = History.start(holdings.values());
+        boolean undated = false;
+        for (Holding h : holdings.values()) for (Holding.Lot l : h.lots) if (l.time <= 0) undated = true;
+        binding.perfNote.setVisibility(undated ? View.VISIBLE : View.GONE);
+        binding.perfNote.setText(start == 0 ? R.string.perf_no_dates : R.string.perf_undated_excluded);
+        if (start == 0) {
+            shownKey = null;
+            performance.showMessage(getString(R.string.perf_no_dates));
+            return;
+        }
+        long now = System.currentTimeMillis();
+        // shortcut: tek istekte 1000 gün; daha eski alımlar grafikte son 1000 günden başlar, gerekirse sayfalı yükle
+        long from = Math.max(start, now - now % History.DAY - (MAX_DAYS - 1) * History.DAY);
+        String key = from + "|" + holdings.keySet();
+        if (!key.equals(closesKey)) {
+            loadCloses(key, from);
+            return;
+        }
+        if (!closeCalls.isEmpty() || closesFailed) return; // yükleniyor ya da hata gösteriliyor
+        String shown = key + "|" + money.code;
+        if (shown.equals(shownKey)) return;
+        shownKey = shown;
+        List<History.Point> points = new ArrayList<>();
+        for (History.Point p : History.of(holdings.values(), closes, now)) if (p.day >= from) points.add(p);
+        performance.setPoints(points, money);
+    }
+
+    private void loadCloses(String key, long from) {
+        for (Call c : closeCalls) c.cancel();
+        closeCalls.clear();
+        closes.clear();
+        closesKey = key;
+        closesFailed = false;
+        shownKey = null;
+        performance.showMessage(getString(R.string.chart_loading));
+        boolean[] failed = {false};
+        for (Holding h : holdings.values()) {
+            if (h.firstTime() <= 0) continue;
+            String symbol = h.symbol;
+            Call[] call = new Call[1];
+            call[0] = Binance.fetchCandlesFrom(symbol, "1d", from, MAX_DAYS, new Binance.Result<>() {
+                @Override
+                public void onSuccess(List<Candle> candles) {
+                    NavigableMap<Long, Double> series = new TreeMap<>();
+                    for (Candle c : candles) series.put(c.time, c.close);
+                    closes.put(symbol, series);
+                    done();
+                }
+
+                @Override
+                public void onError(Exception e) {
+                    failed[0] = true;
+                    done();
+                }
+
+                private void done() {
+                    closeCalls.remove(call[0]);
+                    if (!closeCalls.isEmpty() || binding == null || !key.equals(closesKey)) return;
+                    if (failed[0]) {
+                        // Eksik veriyle yanlış grafik çizilmez; sekmeye yeniden dokununca tekrar denenir
+                        closesFailed = true;
+                        performance.showMessage(getString(R.string.chart_error));
+                    } else {
+                        render();
+                    }
+                }
+            });
+            closeCalls.add(call[0]);
+        }
+    }
+
     private double value(Holding h) {
         Coin c = market.coin(h.symbol);
         return c == null ? 0 : h.value(c.last);
@@ -194,7 +294,7 @@ public class PortfolioFragment extends TabFragment {
 
     private void showMenu(View anchor, Holding h) {
         PopupMenu menu = new PopupMenu(requireContext(), anchor);
-        menu.getMenu().add(0, 1, 0, R.string.holding_edit);
+        menu.getMenu().add(0, 1, 0, R.string.holding_add_buy);
         menu.getMenu().add(0, 2, 1, R.string.remove);
         menu.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == 1) {
@@ -202,7 +302,7 @@ public class PortfolioFragment extends TabFragment {
                 HoldingDialog.show(requireActivity(), h.symbol, Money.current(requireContext()),
                         c == null ? Double.NaN : c.last, this::reload);
             } else {
-                Store.setHolding(requireContext(), new Holding(h.symbol, 0, 0));
+                Store.removeHolding(requireContext(), h.symbol);
                 reload();
                 Snackbar.make(binding.getRoot(), R.string.holding_removed, Snackbar.LENGTH_LONG)
                         .setAction(R.string.undo, x -> {
@@ -238,7 +338,10 @@ public class PortfolioFragment extends TabFragment {
             Locale locale = Ui.locale(b.getRoot().getContext());
             String base = Coin.base(h.symbol);
             b.symbol.setText(base);
-            b.amount.setText(getString(R.string.holding_amount_value, Format.amount(h.amount, locale), base));
+            String amount = getString(R.string.holding_amount_value, Format.amount(h.amount, locale), base);
+            long first = h.firstTime();
+            // Ne zamandır tutulduğu: ilk tarihli alımdan bu yana
+            b.amount.setText(first > 0 ? amount + " · " + Ui.heldFor(requireContext(), first) : amount);
             if (!base.equals(b.icon.getTag())) {
                 Ui.loadIcon(b.icon, base);
                 b.icon.setTag(base);

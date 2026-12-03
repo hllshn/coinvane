@@ -30,6 +30,7 @@ import com.abraxel.cryptocurrency.data.Store;
 import com.abraxel.cryptocurrency.data.WindowStat;
 import com.abraxel.cryptocurrency.databinding.ActivityCoinDetailBinding;
 import com.abraxel.cryptocurrency.databinding.DialogAlertBinding;
+import com.abraxel.cryptocurrency.databinding.ItemLotBinding;
 import com.abraxel.cryptocurrency.databinding.ItemPerfCellBinding;
 import com.abraxel.cryptocurrency.portfolio.Holding;
 import com.abraxel.cryptocurrency.portfolio.HoldingDialog;
@@ -344,18 +345,39 @@ public class CoinDetailActivity extends AppCompatActivity implements PriceSocket
     private void renderHolding() {
         Holding h = Store.holdings(this).get(symbol);
         binding.holdingCard.setVisibility(h == null ? View.GONE : View.VISIBLE);
-        binding.editHolding.setText(h == null ? R.string.holding_add : R.string.holding_edit);
+        // Var olan pozisyona her zaman yeni alım eklenir; tek alım düzenlemesi listeden yapılır
+        binding.editHolding.setText(h == null ? R.string.holding_add : R.string.holding_add_buy);
         if (h == null || coin == null) return;
-        binding.holdingAmount.setText(getString(R.string.holding_amount_value, Format.amount(h.amount, Ui.locale(this)), coin.base));
+        Locale locale = Ui.locale(this);
+        binding.holdingAmount.setText(getString(R.string.holding_amount_value, Format.amount(h.amount, locale), coin.base));
         binding.holdingValue.setText(money.price(h.value(coin.last)));
         if (h.hasCost()) {
             binding.holdingProfit.setVisibility(View.VISIBLE);
             binding.holdingProfit.setText(getString(R.string.profit_value,
                     money.signed(money.convert(h.profit(coin.last))),
-                    Format.percent(h.profitPercent(coin.last), Ui.locale(this))));
+                    Format.percent(h.profitPercent(coin.last), locale)));
             Ui.tint(binding.holdingProfit, com.abraxel.cryptocurrency.data.CoinFilter.direction(h.profitPercent(coin.last)));
         } else {
             binding.holdingProfit.setVisibility(View.GONE);
+        }
+        List<String> details = new ArrayList<>();
+        if (h.hasCost()) details.add(getString(R.string.holding_avg_cost, money.price(h.avgCostUsd())));
+        long first = h.firstTime();
+        if (first > 0) {
+            details.add(getString(R.string.holding_first_buy, HoldingDialog.date(this, first), Ui.heldFor(this, first)));
+        }
+        binding.holdingDetails.setVisibility(details.isEmpty() ? View.GONE : View.VISIBLE);
+        binding.holdingDetails.setText(android.text.TextUtils.join(" · ", details));
+
+        binding.lots.removeAllViews();
+        for (int i = 0; i < h.lots.size(); i++) {
+            Holding.Lot lot = h.lots.get(i);
+            ItemLotBinding row = ItemLotBinding.inflate(getLayoutInflater(), binding.lots, true);
+            row.date.setText(lot.time > 0 ? HoldingDialog.date(this, lot.time) : getString(R.string.date_unknown));
+            String amount = getString(R.string.holding_amount_value, Format.amount(lot.amount, locale), coin.base);
+            row.detail.setText(lot.hasPrice() ? amount + " × " + money.price(lot.priceUsd) : amount);
+            int index = i;
+            row.getRoot().setOnClickListener(v -> HoldingDialog.edit(this, symbol, money, index, this::renderHolding));
         }
     }
 

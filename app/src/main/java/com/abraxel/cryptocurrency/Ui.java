@@ -38,6 +38,22 @@ public final class Ui {
         });
     }
 
+    /**
+     * Ne zamandır tutulduğu: "12 gün", "3 ay", "1 yıl 2 ay". ICU yerelleştirir; ayrı çeviri gerekmez.
+     * Ay = 30, yıl = 365 gün (gösterim için yeterli).
+     */
+    public static String heldFor(Context context, long since) {
+        long days = Math.max(0, (System.currentTimeMillis() - since) / 86_400_000L);
+        android.icu.text.MeasureFormat f = android.icu.text.MeasureFormat.getInstance(locale(context),
+                android.icu.text.MeasureFormat.FormatWidth.SHORT);
+        if (days < 31) return f.format(new android.icu.util.Measure(days, android.icu.util.MeasureUnit.DAY));
+        if (days < 365) return f.format(new android.icu.util.Measure(days / 30, android.icu.util.MeasureUnit.MONTH));
+        long months = days % 365 / 30;
+        android.icu.util.Measure years = new android.icu.util.Measure(days / 365, android.icu.util.MeasureUnit.YEAR);
+        return months == 0 ? f.format(years)
+                : f.formatMeasures(years, new android.icu.util.Measure(months, android.icu.util.MeasureUnit.MONTH));
+    }
+
     public static Locale locale(Context context) {
         return context.getResources().getConfiguration().getLocales().get(0);
     }

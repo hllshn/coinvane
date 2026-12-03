@@ -149,14 +149,21 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="8dp">
 
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/views"
+                <!-- Görünümler + "Varlık ekle" sığmayabilir: çipler yatay kayar -->
+                <HorizontalScrollView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    app:selectionRequired="true"
-                    app:singleLine="true"
-                    app:singleSelection="true" />
+                    android:scrollbars="none">
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/views"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:selectionRequired="true"
+                        app:singleLine="true"
+                        app:singleSelection="true" />
+                </HorizontalScrollView>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/add"
@@ -197,6 +204,40 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- Performans: günlük portföy değeri ve yatırılan tutar -->
+            <LinearLayout
+                android:id="@+id/performance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/perf_selected"
+                    style="@style/Coinvane.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    tools:text="12 Oca 2026 · Değer ₺12.400 · Yatırılan ₺10.000" />
+
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/perf_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="240dp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/perf_note"
+                    style="@style/Coinvane.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone"
+                    tools:text="Tarihi girilmemiş alımlar grafiğe dahil değil" />
             </LinearLayout>
 
             <!-- Boş portföy -->
